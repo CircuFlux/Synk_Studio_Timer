@@ -1,5 +1,5 @@
 import { View } from '../App';
-import { Timer, BarChart3, Clock, Bell, Stopwatch } from 'lucide-react'; // <-- IMPORT STOPWATCH
+import { Timer, BarChart3, Clock, Bell } from 'lucide-react'; // <-- NO Stopwatch
 
 interface SidebarProps {
   view: View;
@@ -11,7 +11,7 @@ const navItems = [
   { id: 'timers', label: 'Timers', icon: Timer },
   { id: 'analytics', label: 'Analytics', icon: BarChart3 },
   { id: 'clock', label: 'Clock', icon: Clock },
-  { id: 'stopwatches', label: 'Stopwatches', icon: Stopwatch }, // <-- UPDATED
+  // { id: 'stopwatches', label: 'Stopwatches', icon: Stopwatch }, // <-- REMOVED
   { id: 'alarms', label: 'Alarms', icon: Bell },
 ];
 
@@ -37,7 +37,7 @@ export default function Sidebar({ view, setView }: SidebarProps) {
             isActive={view === item.id}
             onClick={() => setView(item.id as View)}
             // Disable buttons for features not yet built
-            disabled={item.id === 'alarms'} // <-- Only alarms is disabled now
+            disabled={false} // <-- UPDATED: No buttons are disabled now
           />
         ))}
       </div>

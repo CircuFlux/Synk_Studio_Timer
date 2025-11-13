@@ -1,8 +1,9 @@
-import { LogEntry, TimerDefinition, TimerGroup } from './types';
+import { LogEntry, TimerDefinition, TimerGroup, AlarmDefinition } from './types'; // <-- IMPORT AlarmDefinition
 
 const TIMERS_KEY = 'synkStudio_timers';
 const HISTORY_KEY = 'synkStudio_history';
-const GROUPS_KEY = 'synkStudio_groups'; // <-- NEW
+const GROUPS_KEY = 'synkStudio_groups';
+const ALARMS_KEY = 'synkStudio_alarms'; // <-- NEW
 
 // --- Timer Definitions ---
 
@@ -46,7 +47,7 @@ export const addLogEntry = (entry: LogEntry) => {
   }
 };
 
-// --- NEW: Timer Groups ---
+// --- Timer Groups ---
 
 export const getGroups = (): TimerGroup[] => {
   try {
@@ -63,5 +64,25 @@ export const saveGroups = (groups: TimerGroup[]) => {
     localStorage.setItem(GROUPS_KEY, JSON.stringify(groups));
   } catch (error) {
     console.error("Failed to save groups to localStorage", error);
+  }
+};
+
+// --- NEW: Alarms ---
+
+export const getAlarms = (): AlarmDefinition[] => {
+  try {
+    const data = localStorage.getItem(ALARMS_KEY);
+    return data ? JSON.parse(data) : [];
+  } catch (error) {
+    console.error("Failed to load alarms from localStorage", error);
+    return [];
+  }
+};
+
+export const saveAlarms = (alarms: AlarmDefinition[]) => {
+  try {
+    localStorage.setItem(ALARMS_KEY, JSON.stringify(alarms));
+  } catch (error) {
+    console.error("Failed to save alarms to localStorage", error);
   }
 };
